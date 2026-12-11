@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#14262b"><title>Pesan untuk Dinda</title>
+<meta property="og:title" content="Ada pesan baru untukmu"><meta property="og:description" content="Ketuk untuk membuka.">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500&family=Fraunces:ital,wght@1,300&family=Caveat:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f1b1e;--panel:#14262b;--me:#2f7a66;--you:#243840;--gold:#ffd6a5;--txt:#eaf3ef}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:#091214;color:var(--txt);font:1rem/1.5 "Figtree",system-ui,sans-serif;display:flex;justify-content:center}
+.app{width:min(100%,460px);height:100svh;display:flex;flex-direction:column;background:var(--bg);position:relative}
+header{display:flex;align-items:center;gap:.8rem;padding:max(.8rem,env(safe-area-inset-top)) 1rem .8rem;background:var(--panel);border-bottom:1px solid #1f3a40}
+.av{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--gold),#e59a7a);display:grid;place-items:center;color:#3a2418;font-weight:500}
+header div b{display:block;line-height:1.2}header small{color:#86b5a6}
+#mu{margin-left:auto;background:#1b3036;border:0;color:var(--gold);border-radius:99px;padding:.45rem .8rem;cursor:pointer;font:inherit;font-size:.85rem}
+#mu[hidden]{display:none}
+#log{flex:1;overflow-y:auto;padding:1rem .9rem;display:flex;flex-direction:column;gap:.45rem;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Ctext x='10' y='30' font-size='16' fill='%23ffd6a5' fill-opacity='.07'%3E♥%3C/text%3E%3Ctext x='70' y='80' font-size='14' fill='%23ffd6a5' fill-opacity='.07'%3E✦%3C/text%3E%3Ctext x='20' y='105' font-size='12' fill='%23ffd6a5' fill-opacity='.06'%3E♡%3C/text%3E%3C/svg%3E"),radial-gradient(circle at 20% 10%,#16292e,transparent 60%)}
+.tgl{align-self:center;background:#1b3036;color:#9db9b0;font-size:.78rem;padding:.2rem .8rem;border-radius:99px;margin:.5rem 0}
+.b{max-width:80%;padding:.55rem .8rem .35rem;border-radius:16px;animation:pop .35s both;position:relative;word-wrap:break-word;cursor:pointer}
+.b span.j{display:block;text-align:right;font-size:.66rem;color:#a9c7bd;margin-top:.1rem}
+.me{align-self:flex-end;background:var(--me);border-bottom-right-radius:4px}
+.you{align-self:flex-start;background:var(--you);border-bottom-left-radius:4px}
+.b.liked::after{content:"❤️";position:absolute;right:-6px;bottom:-12px;font-size:.95rem;background:#0f1b1e;border-radius:99px;padding:0 3px}
+.img{width:min(62vw,250px);aspect-ratio:4/5;border-radius:10px;background-size:cover;background-position:center;margin-bottom:.35rem}
+.spec{align-self:center;max-width:92%;text-align:center;background:linear-gradient(135deg,#3a2a1c,#5a3b27);border:1px solid var(--gold);color:#fff;font:italic 300 1.25rem/1.6 "Fraunces",Georgia,serif;padding:1.1rem 1.2rem;border-radius:18px;margin:.8rem 0;animation:pop .6s both}
+.typ{align-self:flex-start;background:var(--you);padding:.7rem .9rem;border-radius:16px;display:flex;gap:4px}
+.typ i{width:7px;height:7px;border-radius:50%;background:#8fb3a8;animation:bl 1s infinite}.typ i:nth-child(2){animation-delay:.15s}.typ i:nth-child(3){animation-delay:.3s}
+@keyframes bl{50%{opacity:.25;transform:translateY(-3px)}}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.96)}}
+.q{border-left:3px solid var(--gold);background:rgba(0,0,0,.2);border-radius:6px;padding:.2rem .55rem;margin-bottom:.35rem;font-size:.86rem;color:#cfe2dc}
+.q b{display:block;color:var(--gold);font-size:.78rem}
+.notif strong{display:block;font:italic 300 1.5rem "Fraunces",Georgia,serif;margin:.25rem 0 .45rem;color:#fff}
+.vid{position:relative;width:min(62vw,250px);aspect-ratio:4/5;border-radius:10px;overflow:hidden;background:linear-gradient(135deg,#3b5560,#c9a27a);margin-bottom:.35rem;cursor:pointer}
+.vid video{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.pl{position:absolute;inset:0;display:grid;place-items:center}
+.pl i{width:54px;height:54px;border-radius:50%;background:rgba(0,0,0,.55);display:grid;place-items:center;font-style:normal;font-size:1.4rem;color:#fff;padding-left:4px}
+.dur{position:absolute;left:8px;bottom:6px;font-size:.72rem;color:#fff;text-shadow:0 0 4px #000}
+.vm{position:absolute;inset:0;z-index:7;background:#000;display:none;align-items:center;justify-content:center}
+.vm.on{display:flex}
+.vm video,.vm img,#pz,#sr{display:none}
+.vm.m-v video{display:block;width:100%;max-height:100%}
+.vm.m-f img{display:block;width:100%;max-height:100%;object-fit:contain}
+.vm.m-p #pz,.vm.m-s #sr{display:flex}
+#pz{flex-direction:column;align-items:center;justify-content:center;gap:1rem;width:100%;padding:1rem;color:#fff;text-align:center}
+#pk{min-height:3.4em;font:italic 300 1.15rem/1.6 "Fraunces",Georgia,serif;color:var(--gold);max-width:22rem}
+.pb{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;width:min(92%,380px);aspect-ratio:1;transition:gap .8s}
+.pb.done{gap:0;box-shadow:0 0 40px rgba(255,214,165,.4)}
+.pb.done .tile{pointer-events:none;border-radius:0}
+.tile{border:0;border-radius:6px;cursor:pointer;transition:border-radius .8s}.tile.sel{outline:3px solid var(--gold);outline-offset:-3px}
+#sr{width:100%;height:100%;align-items:center;justify-content:center;padding:1rem;background:#1a120c}
+#sc{background:#f6efe0;color:#3b3224;border-radius:6px;padding:1.6rem 1.4rem;max-height:88%;overflow:auto;width:100%;box-shadow:0 20px 50px rgba(0,0,0,.6)}
+#sk{font:500 1.45rem/1.6 "Caveat","Segoe Script","Bradley Hand",cursive;white-space:pre-wrap;min-height:4rem}
+#sbw[hidden]{display:none}
+#sbal{width:100%;min-height:110px;margin-top:1.2rem;background:#fffaf0;border:1px solid #d9ccaa;border-radius:10px;padding:.8rem;font:500 1.3rem/1.5 "Caveat","Segoe Script","Bradley Hand",cursive;color:#3b3224;resize:vertical}
+.peluk{margin-top:1rem;background:none;border:1px solid #a02a35;color:#a02a35;border-radius:99px;padding:.6rem 1.3rem;font:inherit;cursor:pointer}
+#mo{display:none;position:absolute;inset:0;background:#000;flex-direction:column;align-items:center;justify-content:center;padding:1.5rem;text-align:center}
+.vm.m-m #mo{display:flex}
+.vm.m-m{background:#000;animation:fi 1.6s}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+#mv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vm #mv.on{display:block}
+#mg{width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,rgba(255,214,165,.55),rgba(255,214,165,0) 70%);animation:br 3.2s ease-in-out infinite}
+#mv.on~#mg{display:none}
+@keyframes br{50%{transform:scale(1.35);opacity:.7}}
+#mc{position:relative;max-width:22rem;margin-top:1.6rem;min-height:5rem;font:italic 300 1.35rem/1.7 "Fraunces",Georgia,serif;color:#f4e9d8;transition:opacity .45s;text-shadow:0 0 12px #000}
+#mv.on~#mc{position:absolute;bottom:14%;left:1rem;right:1rem;margin:0 auto}
+#mo .peluk{position:relative;border-color:var(--gold);color:var(--gold);margin-top:1rem}
+#mv.on~#mb{position:absolute;bottom:4%}
+.card2.mom{background:#000;aspect-ratio:2/1;border:1px solid var(--gold)}.card2.mom::before{background:none}
+.nv{position:absolute;top:50%;left:8px;z-index:2;background:rgba(0,0,0,.5);color:#fff;border:0;border-radius:99px;width:42px;height:42px;font-size:1.5rem;cursor:pointer}.nv.r{left:auto;right:8px}
+.alb{display:grid;grid-template-columns:1fr 1fr;gap:3px;width:min(66vw,270px);border-radius:10px;overflow:hidden;margin-bottom:.35rem}
+.cell{aspect-ratio:1;background-size:cover;background-position:center;cursor:pointer}
+.vn{display:flex;align-items:center;gap:.6rem;min-width:210px;cursor:pointer}
+.vn i{width:34px;height:34px;border-radius:50%;background:var(--gold);color:#3a2418;display:grid;place-items:center;font-style:normal;padding-left:2px;flex:none}
+.wv{display:flex;align-items:center;gap:2px;flex:1;height:26px}.wv b{width:3px;background:#8fb3a8;border-radius:2px}
+.vn.on .wv b{animation:wv .5s infinite alternate;background:var(--gold)}.vn.on .wv b:nth-child(odd){animation-delay:.2s}
+@keyframes wv{to{transform:scaleY(.4)}}.vn span{font-size:.75rem;color:#a9c7bd}
+.card2{position:relative;width:min(62vw,250px);aspect-ratio:1;border-radius:10px;background-size:cover;background-position:center;margin-bottom:.35rem;cursor:pointer;display:grid;place-items:center;overflow:hidden}
+.card2::before{content:"";position:absolute;inset:0;background:rgba(10,18,20,.45)}
+.card2 em{position:relative;font-style:normal;font-size:3rem}
+.card2.env{background:linear-gradient(135deg,#d9c8a6,#b9a37a);aspect-ratio:2/1}.card2.env::before{background:none}
+.b.stik{background:none;padding:0 .3rem}.b.stik{font-size:3.4rem;line-height:1.1}.b.stik .j{font-size:.66rem}
+.opts{align-self:flex-end;display:flex;flex-direction:column;gap:.4rem;align-items:flex-end;animation:pop .4s both}
+.opts button{background:none;border:1px solid var(--gold);color:var(--gold);border-radius:99px;padding:.5rem 1rem;font:inherit;cursor:pointer}
+.opts button:active{background:var(--gold);color:#3a2418}
+.img{cursor:pointer}
+#vx{position:absolute;left:12px;top:max(12px,env(safe-area-inset-top));z-index:2;background:rgba(0,0,0,.55);color:#fff;border:0;border-radius:99px;width:42px;height:42px;font-size:1.3rem;cursor:pointer}
+#ve{position:absolute;color:#fff;text-align:center;padding:1rem;pointer-events:none}
+.wa{align-self:center;background:none;border:1px solid var(--gold);color:var(--gold);border-radius:99px;padding:.55rem 1.2rem;font:inherit;cursor:pointer;margin:.4rem 0}
+footer{padding:.7rem .9rem calc(.7rem + env(safe-area-inset-bottom));background:var(--panel);display:flex;gap:.6rem}
+#in{flex:1;min-width:0;background:#0e1c20;border:0;border-radius:99px;padding:.65rem 1rem;color:var(--txt);font:inherit}
+#in:disabled{color:#6f9288}
+#kr{border:0;border-radius:99px;background:var(--gold);color:#3a2418;font:500 1rem inherit;padding:.6rem 1.2rem;cursor:pointer}
+#kr:disabled{opacity:.4}
+.gate{position:absolute;inset:0;z-index:5;background:radial-gradient(ellipse at 50% 30%,#1b3a40,#071012 75%);display:grid;place-items:center;padding:2rem;text-align:center;transition:opacity 1s,visibility 1s}
+.gate.off{opacity:0;visibility:hidden}
+.notif{background:#14262bee;border:1px solid #27474f;border-radius:18px;padding:1.1rem 1.3rem;text-align:left;width:min(100%,340px);margin:0 auto 1.6rem;box-shadow:0 14px 40px rgba(0,0,0,.5);animation:pop .8s .3s both}
+.notif small{color:var(--gold)}
+.gate button{background:var(--gold);color:#3a2418;border:0;border-radius:99px;padding:.8rem 1.8rem;font:500 1rem inherit;cursor:pointer;animation:glow 2.4s infinite}
+@keyframes glow{50%{box-shadow:0 0 26px 4px rgba(255,214,165,.4)}}
+.heart{position:fixed;z-index:9;pointer-events:none;color:var(--gold);animation:up 2s ease-out forwards}
+@keyframes up{to{opacity:0;transform:translate(var(--dx),-180px) scale(1.5)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body><div class="app">
+<header><div class="av" id="ai"></div><div><b id="nm"></b><small id="st">online</small></div><button id="mu" hidden>♪ Jeda</button></header>
+<div id="log"></div>
+<footer><input id="in" placeholder="Ketuk layar untuk mempercepat" disabled autocomplete="off"><button id="kr" disabled>Kirim</button></footer>
+<div class="gate" id="gate"><div><div class="notif"><small id="gs"></small><strong id="gn"></strong><p id="gt"></p></div><button id="buka">Buka pesan</button></div></div>
+<div class="vm" id="vm"><button id="vx" aria-label="Tutup">←</button><video id="vp" controls playsinline></video><img id="vi" alt=""><button class="nv" id="pv" hidden>‹</button><button class="nv r" id="nx" hidden>›</button><p id="ve"></p>
+<div id="pz"><b>Susun fotonya</b><div class="pb" id="pb"></div><p id="pk"></p></div>
+<div id="mo"><video id="mv" playsinline></video><div id="mg"></div><p id="mc"></p><button class="peluk" id="mb" hidden>Kembali ke chat</button><audio id="ma"></audio></div>
+<div id="sr"><div id="sc"><div id="sk"></div><p id="sh" hidden style="margin-top:1rem;color:#8a7a5a;font-size:.95rem"></p></div></div></div>
+<audio id="bgm" loop preload="none"></audio>
+<script>
+/* ===== EDIT DI SINI ===== */
+const C={kontak:"Ray",avatar:"🤍",namaKamu:"Kamu",kamu:"Sayang",wa:"6281543193106",musik:"musik.mp3",
+ gerbangKecil:"Pesan baru dari",gerbangIsi:"Happy 4th Monsthsary sayangg, Aku punya sesuatu di dalam, bukaa yaa aku harap kamu suka sayangg. ",
+ chat:[ // ["aku"|"kamu", teks, jam, [yang dibalas: "aku"|"kamu", teks]]  — aku = kamu (kiri, pengirim), kamu = Dinda (kanan, yang membuka)nya
+  ["tgl","Salah satu chat yang paling aku ingat banget"],
+  ["kamu","kalo kamu yang ajakin, aku mawuu","10:46",["aku","Iyaaa sayanggkuu, kedepannya aku yg aja…"]],
+  ["kamu","sampe HP ku sepanas matahari juga gapapa","10:46"],
+  ["aku","Aku gamau kamu sedih sayangg","10:46"],
+  ["kamu","aku takut kamu sedih karna akuu :( takut cinta nya berkurang","10:47",["aku","Aku gamau kamu sedih sayangg"]],
+  ["aku","Cini cini","10:47"],
+  ["kamu","mauu peyukk peyukk pacall","10:48",["aku","Cini cini"]],
+  ["kamu","ehh","10:48"],
+  ["kamu","bukan yaa","10:48"],
+  ["aku","Lohh kok pacal, kan aku suami kamu cintaa ❤️","10:48"],
+  ["aku","Ututuuuu tayanggg","10:49",["kamu","sampe HP ku sepanas matahari juga ga…"]],
+  ["aku","Nggaa sayanggg aku tetep cinta kamu","10:49",["kamu","aku takut kamu sedih karna akuu :( takut…"]],
+  ["kamu","pacayan yuk nikah yuk","10:50",["aku","Lohh kok pacal, kan aku suami kamu cint…"]],
+  ["aku","Ayoo sayang, asal sama kamu","10:50",["kamu","pacayan yuk nikah yuk"]],
+  ["kamu","muwaa wopyuu morr sayangg","10:50",["aku","Nggaa sayanggg aku tetep cinta kamu"]],
+  ["kamu","eh","10:50",["aku","Ayoo sayang, asal sama kamu"]],
+  ["kamu","hah","10:50"],["kamu","seeius","10:50"],["kamu","seoru","10:50"],["kamu","seiru","10:50"],["kamu","ihhh","10:50"],["kamu","SERIUS","10:51"],
+  ["aku","Muwaa wopyu morr sayangg","10:51",["kamu","muwaa wopyuu morr sayangg"]],
+  ["aku","Serius sayangg","10:51",["kamu","SERIUS"]],
+  ["tgl","Hari ini"],
+  ["aku","Sayangg, kadang kalo aku inget atau baca ulang chat kita, rasanya senengg banget.","21:30"],
+  // ["foto","1.jpg","Kita, bulan ini","21:31"],
+  ["aku","Ada malam dimana aku kangen banget sama kamu sampai nggak sadar air mataku jatuh. Pengen banget lihat muka kamu, senyum kamu, tengilnya kamu dan kalo boleh aku pengen liat kamu selamanya, pengen kamu ada di depan mata aku selamanya.","21:33"],
+  ["aku","But it’s okayy sayangg, aku kuat kok hehe.","21:33"],
+  ["stiker","🫂","21:33"],
+  ["aku","Aku rekam sesuatu buat kamu. Tonton ya.","21:34"],
+  ["video","video.mp4","hehehe maap kalo ga jelas soalnya dibuat jam setengah 4 subuh","21:34"],
+  ["aku","Aku bersyukur bangett... bisa kenal kamu, bisa punya kamu di hidup akuu.","21:35"],
+  ["aku","Di antara semua hal yang belum sempurna dari kita, aku masih ingin menjadikan kita sesuatu yang terus diperjuangkan sebesar apapun badai dan cobaan yang bakal kita lewati, aku harap kita adalah 2 orang yang saling takut kehilangan dan saling memperjuangkan","21:35"],
+  ["aku","Aku selalu bilang apa pun yang kamu rasain, ceritain semuanya ke aku sayang. Aku siap dengerin semua hal tentang kamu, apa pun itu tanpa terkecuali karena aku pengen jadi satu satunya orang yang kamu cari baik dalam keadaan bahagia ataupun dunia lagi jahat sama kamu, aku pengen jadi rumah kamu","21:35"],
+  ["album",["2.jpg","3.jpg","4.jpg"],"Cuman sedikit yang aku punya, Aku seneng banget akhir akhir ini kamu spam call sering call bahkan sampai vc dan yang paling buat aku seneng pas kamu posesif marahin aku karna callnya memanggil tapi centang 2, hari itu aku seneng banget kamu kayak gitu dan berdoa semoga kedepannya masih terus gitu dan ga berubah hehe","21:36"],
+  ["vn","vn.mp3","0:15","21:37"],
+  ["aku","Aku punya empat pertanyaan buat kamu. Jawab yaa sayanggg.","21:38"],
+  ["tanya","Apa hal yang paling kamu suka dari kita selama empat bulan ini?","21:38","Aku simpen jawaban kamu baik-baik yaa ♥"],
+  ["tanya","Apa yang paling bikin kamu kangen sama aku?","21:39","Makasih yaa udah jujur sayangg. Asal sayang tau, aku selalu kangen kamu."],
+  ["tanya","Kalau kita ketemu nanti, hal pertama yang pengen kamu lakuin apa?","21:40","Noted! Nanti kita wujudin satu per satu ya sayangg♥"],
+  ["tanya","Pertanyaan terakhir hehe, kalau misalkan nanti kamu cape atau energinya udah abis buat kita, kamu pengen aku gimana? jangan disempen sendiri yaa sayangg.","21:40","Makasih udah jujur, sayang. Apa pun jawabannya, aku pengen kita bisa ngomongin ini bareng."],
+  ["momen","Ada yang pengen aku omongin langsung. Pakai earphone yaa, terus ketuk.","21:41"],
+  ["surat","Dan ini surat buat kamu. Bacanya pelan-pelan ya.","21:42"]],
+ momen:{ // sesi layar gelap. Isi video (wajah) atau suara; kalau keduanya ada, video yang dipakai. Kosongkan "" untuk tidak dipakai.
+  video:"waja.mp4",suara:"suara.mp3",
+  teks:[[]]},
+   // [detik, tulisan] sesuaikan dengan rekamanmu
+ puzzleKata:"Kamu berhasil! Seperti kita, menyusun hari demi hari sampai jadi utuh. Aku sayang kamu, Dinda.",
+ phTanya:"Jawab di sini…",btnKirim:"Kirim",ackTanya:"Makasih udah jawab, sayang ♥",
+ phAkhir:"Balas suratku dan semua ini di sini…",btnAkhir:"Kirim ke aku ♥",
+ balasHint:"Balas surat ini di kolom ketik di bawah chat, ya ♥",
+ waAwal:"Balasanku untuk suratmu dan semuanya:\n\n",waKosong:"Ini jawaban-jawabanku.",waCatatan:"WhatsApp terbuka. Tinggal tekan kirim, ya ♥",waUlang:"Buka WhatsApp lagi",
+ surat:["Sayangg,",
+  "Tiap malam aku natap langit dan mikir, di antara ribuan bintang, kok bisa aku ketemu kamu. Kamu bintang paling terang di langitku, sayang. Walaupun jarak bikin kita belum bisa saling genggam, aku tahu kita lagi menatap langit yang sama.",
+  "Ada malam-malam aku kangen kamu sampai nggak sadar air mataku udah jatuh. Pengen banget lihat muka kamu, dengar tawa kamu langsung, dan peluk kamu erat-erat sampai rindunya habis. Tapi it’s okay. Rindu ini kusimpan baik-baik, karena ujungnya selalu kamu sayangg.",
+  "Aku masih sering senyum sendiri kalau ingat hari dimana kamu ceritain gimana kamu pengen sama aku. Siapa sangka kalimat sesederhana itu jadi awal dari hari-hari yang paling aku tunggu.",
+  "Aku bersyukur banget punya kamu. Kamu bikin hal-hal biasa terasa istimewa, dan bikin jarak sejauh ini tetap terasa seperti rumah. Nanti kalau kita ketemu, aku bakal peluk kamu lama banget, lalu cium kening  kamu pelan-pelan dan ngomong we did it sayangg.",
+  "Aku mungkin belum sempurna, sayang. Tapi kamu tetap di sini, dan itu bikin aku pengen jadi lebih baik tiap hari. Apa pun yang kamu rasain, ceritain aja ke aku. Aku mau jadi tempat kamu pulang, bukan tempat kamu menahan diri.",
+  "Aku sayang kamu hari ini, besok, dan di bulan-bulan yang belum kita lewati. Happy 4th Monsthsary, cintaku."],
+ akhir:"Happy 4th Monsthsary, cintaku. Makasih udah jadi rumahku, sejauh apa pun jaraknya. ♥",
+ balas:"Aku baca semuanya, makasih ya, sayang. Peluk dari jauh dulu yaa♥"};
+/* ======================== */
+const $=id=>document.getElementById(id),log=$("log"),bgm=$("bgm");let cepat=false;
+document.title="Pesan untuk "+C.kamu;$("nm").textContent=C.kontak;$("ai").textContent=C.avatar;$("gs").textContent=C.gerbangKecil;$("gn").textContent=C.kontak;$("gt").textContent=C.gerbangIsi;
+const wait=ms=>new Promise(r=>setTimeout(r,cepat?70:ms)),down=()=>log.scrollTo({top:log.scrollHeight,behavior:"smooth"});
+const add=(cls,html)=>{const d=document.createElement("div");d.className=cls;d.innerHTML=html;log.appendChild(d);down();return d};
+const typing=async ms=>{$("st").textContent="mengetik…";const t=add("typ","<i></i><i></i><i></i>");await wait(ms);t.remove();$("st").textContent="online"};
+function hujan(){for(let i=0;i<24;i++)setTimeout(()=>{const h=document.createElement("span");h.className="heart";h.textContent="♥";h.style.cssText=`left:${Math.random()*innerWidth}px;top:${innerHeight*(.4+Math.random()*.5)}px;font-size:${12+Math.random()*16}px;--dx:${Math.random()*80-40}px`;document.body.appendChild(h);setTimeout(()=>h.remove(),2000)},i*70)}
+log.addEventListener("click",e=>{const t=e.target;let x;
+ if(x=t.closest(".vid"))return bukaVideo(x.dataset.src);
+ if(x=t.closest(".cell"))return bukaFoto(JSON.parse(x.parentNode.dataset.l),+x.dataset.i);
+ if(x=t.closest(".img"))return bukaFoto([x.dataset.src],0);
+ if(x=t.closest(".vn"))return putarVN(x);
+ if(x=t.closest(".card2"))return x.dataset.pz?bukaPuzzle(x.dataset.pz):x.dataset.mo?bukaMomen():bukaSurat();
+ if(x=t.closest(".b"))x.classList.toggle("liked")});
+document.addEventListener("pointerdown",()=>cepat=true);
+const quote=q=>q?`<div class="q"><b>${q[0]==="aku"?C.kontak:C.namaKamu}</b>${q[1]}</div>`:"";
+const jaw=[],rekap=()=>jaw.length?"\n\nJawabanku untuk pertanyaanmu:\n"+jaw.map((x,i)=>`${i+1}. ${x[0]} → ${x[1]}`).join("\n"):"";
+let modeIn="off",tunggu=null;
+function bukaInput(m,ph,btn){modeIn=m;$("in").disabled=$("kr").disabled=false;$("in").placeholder=ph;$("kr").textContent=btn;$("in").focus()}
+function tutupInput(){modeIn="off";$("in").value="";$("in").disabled=$("kr").disabled=true;$("in").placeholder="Ketuk layar untuk mempercepat";$("kr").textContent="Kirim"}
+const jam=t=>`<span class="j">${t}</span>`,bars=[...Array(22)].map((_,i)=>`<b style="height:${6+Math.abs(Math.sin(i*1.7))*16}px"></b>`).join("");
+const bg=f=>`background-image:url('${f}'),linear-gradient(135deg,#3b5560,#c9a27a)`;
+async function main(){
+ for(const [n,m] of C.chat.entries()){const k=m[0];
+  if(k==="tgl"){add("tgl",m[1]);await wait(700);continue}
+  if(k==="kamu"){await wait(500+Math.min(1200,m[1].length*16));add("b me",quote(m[3])+m[1]+jam(m[2]+" ✓✓"));await wait(450);continue}
+  await typing(k==="aku"?Math.min(2200,400+m[1].length*24):1200);
+  if(k==="aku")add("b you",quote(m[3])+m[1]+jam(m[2]));
+  else if(k==="stiker")add("b you stik",m[1]+jam(m[2]));
+  else if(k==="foto")add("b you",`<div class="img" data-src="${m[1]}" style="${bg(m[1])}"></div>${m[2]}`+jam(m[3]));
+  else if(k==="album")add("b you",`<div class="alb" data-l='${JSON.stringify(m[1])}'>`+m[1].map((f,i)=>`<div class="cell" data-i="${i}" style="${bg(f)}"></div>`).join("")+`</div>${m[2]}`+jam(m[3]));
+  else if(k==="vn"){const d=add("b you",`<div class="vn" data-src="${m[1]}"><i>▶</i><div class="wv">${bars}</div><span>${m[2]}</span></div>`+jam(m[3]));
+   const au=new Audio();au.preload="metadata";au.onloadedmetadata=()=>{const t=Math.round(au.duration);if(t)d.querySelector(".vn span").textContent=Math.floor(t/60)+":"+String(t%60).padStart(2,"0")};au.src=m[1]}
+  else if(k==="puzzle")add("b you",`<div class="card2" data-pz="${m[1]}" style="${bg(m[1])}"><em>🧩</em></div>${m[2]}`+jam(m[3]));
+  else if(k==="momen")add("b you",`<div class="card2 mom" data-mo="1"><em>🎧</em></div>${m[1]}`+jam(m[2]));
+  else if(k==="tanya"){add("b you",m[1]+jam(m[2]));await wait(300);const a=await new Promise(r=>{tunggu=r;bukaInput("tanya",C.phTanya,C.btnKirim)});tutupInput();
+   add("b me",a.replace(/</g,"&lt;")+jam("✓✓"));jaw.push([m[1],a]);await wait(600);await typing(1200);add("b you",(m[3]||C.ackTanya)+jam(m[2]))}
+  else if(k==="surat")add("b you",`<div class="card2 env"><em>✉️</em></div>${m[1]}`+jam(m[2]));
+  else if(k==="video"){const d=add("b you",`<div class="vid" data-src="${m[1]}"><video src="${m[1]}#t=0.5" preload="metadata" muted playsinline></video><div class="pl"><i>▶</i></div><span class="dur"></span></div>${m[2]}`+jam(m[3]));
+   const v=d.querySelector("video");v.addEventListener("loadedmetadata",()=>{const t=Math.round(v.duration);d.querySelector(".dur").textContent=Math.floor(t/60)+":"+String(t%60).padStart(2,"0")});v.addEventListener("error",()=>v.remove())}
+  else if(k==="pilih"){add("b you",m[1]+jam(m[4]));await wait(500);const o=add("opts","");
+   const i=await new Promise(r=>m[2].forEach((t,n)=>{const b=document.createElement("button");b.textContent=t;b.onclick=()=>r(n);o.appendChild(b)}));
+   o.remove();add("b me",m[2][i]+jam("✓✓"));await wait(600);await typing(1300);add("b you",m[3][i]+jam(m[4]));jaw.push([m[1],m[2][i]])}
+  await wait(750)}
+ await wait(900);add("spec",C.akhir);hujan();
+ bukaInput("akhir",C.phAkhir,C.btnAkhir);cepat=false}
+async function kirim(){const t=$("in").value.trim();
+ if(modeIn==="tanya"){if(!t||!tunggu)return;const r=tunggu;tunggu=null;r(t);return}
+ if(modeIn!=="akhir")return;
+ const url="https://wa.me/"+C.wa+"?text="+encodeURIComponent((t?C.waAwal+t:C.waKosong)+rekap());open(url,"_blank");
+ tutupInput();if(t)add("b me",t.replace(/</g,"&lt;")+jam("✓✓"));hujan();await wait(1200);await typing(1600);add("b you",C.balas+jam(""));
+ add("tgl",C.waCatatan);const w=document.createElement("button");w.className="wa";w.textContent=C.waUlang;w.onclick=()=>open(url,"_blank");log.appendChild(w);down()}
+let mi,med=null,bgmAda=false,alb=[],ai=0,vnA=null,st,po,ps,pd;
+const vm=$("vm"),mode=m=>{vm.className="vm on m-"+m},jeda=()=>{bgmAda=!bgm.paused;if(bgmAda)bgm.pause()};
+function bukaVideo(src){jeda();$("ve").textContent="";mode("v");const v=$("vp");v.src=src;v.onerror=()=>{$("ve").textContent="Video belum ditemukan. Taruh file "+src+" di folder yang sama."};v.play().catch(()=>{})}
+function tampilFoto(){const i=$("vi");$("ve").textContent="";i.onerror=()=>{$("ve").textContent="Foto belum ditemukan. Taruh file "+alb[ai]+" di folder yang sama."};i.src=alb[ai];$("pv").hidden=$("nx").hidden=alb.length<2}
+function bukaFoto(l,k){alb=l;ai=k;mode("f");tampilFoto()}
+function tutupVideo(){const v=$("vp"),wasV=/m-[vm]/.test(vm.className);clearInterval(mi);$("mv").pause();$("mv").removeAttribute("src");$("ma").pause();$("ma").removeAttribute("src");v.pause();v.removeAttribute("src");v.load();$("vi").removeAttribute("src");clearTimeout(st);$("pv").hidden=$("nx").hidden=true;vm.className="vm";if(wasV&&bgmAda)bgm.play().catch(()=>{})}
+function stopVN(){if(vnA){vnA.pause();vnA=null}document.querySelectorAll(".vn.on").forEach(x=>x.classList.remove("on"));if(bgmAda)bgm.play().catch(()=>{})}
+function putarVN(el){if(el.classList.contains("on")){stopVN();return}stopVN();jeda();vnA=new Audio(el.dataset.src);vnA.onended=stopVN;vnA.onerror=()=>el.classList.remove("on");el.classList.add("on");vnA.play().catch(()=>el.classList.remove("on"))}
+function gambarP(src){const b=$("pb");b.innerHTML="";po.forEach((v,i)=>{const t=document.createElement("button");t.className="tile"+(ps===i?" sel":"");t.style.cssText=`background-image:url('${src}'),linear-gradient(135deg,#3b5560,#c9a27a);background-size:300% 300%;background-position:${v%3*50}% ${Math.floor(v/3)*50}%`;
+ t.onclick=()=>{if(pd)return;if(ps===null)ps=i;else{[po[ps],po[i]]=[po[i],po[ps]];ps=null}gambarP(src);if(po.every((x,j)=>x===j)){pd=true;b.classList.add("done");hujan();$("pk").textContent=C.puzzleKata}};b.appendChild(t)})}
+function bukaPuzzle(src){mode("p");po=[...Array(9).keys()];do po.sort(()=>Math.random()-.5);while(po.every((v,i)=>v===i));ps=null;pd=false;$("pk").textContent="";$("pb").classList.remove("done");gambarP(src)}
+function bukaSurat(){mode("s");const el=$("sk"),t=C.surat.join("\n\n");let i=0,c=false;el.textContent="";$("sh").hidden=true;$("sh").textContent=C.balasHint;$("sr").onclick=()=>c=true;
+ (function f(){if(i<t.length){i=Math.min(t.length,i+(c?4:1));el.textContent=t.slice(0,i);$("sc").scrollTop=$("sc").scrollHeight;st=setTimeout(f,c?10:26)}else{$("sh").hidden=false;$("sc").scrollTop=$("sc").scrollHeight}})()}
+function bukaMomen(){jeda();mode("m");const M=C.momen,c=$("mc"),v=$("mv"),a=$("ma");c.textContent="";c.style.opacity=0;$("mb").hidden=true;v.className="";med=null;let idx=-1,done=false;const t0=Date.now();
+ const fin=()=>{if(done)return;done=true;clearInterval(mi);$("mb").hidden=false;hujan()};
+ const pakaiAudio=()=>{if(!M.suara)return;a.src=M.suara;a.onloadeddata=()=>{med=a;a.play().catch(()=>{med=null})};a.onended=fin;a.onerror=()=>{med=null}};
+ if(M.video){v.src=M.video;v.onloadeddata=()=>{v.className="on";med=v;v.play().catch(()=>{})};v.onended=fin;v.onerror=()=>{v.className="";pakaiAudio()}}else pakaiAudio();
+ const last=M.teks.length?M.teks[M.teks.length-1][0]+7:8;clearInterval(mi);
+ mi=setInterval(()=>{const t=med?med.currentTime:(Date.now()-t0)/1000;let k=-1;M.teks.forEach((x,i)=>{if(x[0]<=t)k=i});
+  if(k!==idx){idx=k;c.style.opacity=0;setTimeout(()=>{c.textContent=k>=0?M.teks[k][1]:"";c.style.opacity=1},450)}if(!med&&t>last)fin()},250)}
+$("mb").onclick=tutupVideo;
+$("pv").onclick=()=>{ai=(ai+alb.length-1)%alb.length;tampilFoto()};$("nx").onclick=()=>{ai=(ai+1)%alb.length;tampilFoto()};
+$("vx").onclick=tutupVideo;addEventListener("keydown",e=>{if(e.key==="Escape"&&vm.classList.contains("on"))tutupVideo()});
+$("kr").onclick=kirim;$("in").addEventListener("keydown",e=>{if(e.key==="Enter")kirim()});
+$("buka").onclick=()=>{$("gate").classList.add("off");cepat=false;
+ if(C.musik){bgm.src=C.musik;bgm.loop=true;bgm.volume=0;$("mu").hidden=false;
+  bgm.play().then(()=>{let v=0;const f=setInterval(()=>{v=Math.min(.7,v+.05);bgm.volume=v;if(v>=.7)clearInterval(f)},200)}).catch(()=>{$("mu").textContent="♪ Putar"})}
+ setTimeout(main,900)};
+$("mu").onclick=()=>{if(bgm.paused){bgm.play().catch(()=>{});$("mu").textContent="♪ Jeda"}else{bgm.pause();$("mu").textContent="♪ Putar"}};
+bgm.addEventListener("error",()=>{$("mu").hidden=true});
+</script></div></body></html>
